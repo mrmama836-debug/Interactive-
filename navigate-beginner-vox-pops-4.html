@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Navigate Beginner · Vox Pops 4</title>
+<style>
+body{margin:0;background:#f2f8f7;color:#20353e;font:17px/1.6 system-ui,sans-serif}header{background:#154851;color:white;padding:28px max(6vw,22px)}h1,h2,h3{line-height:1.2}h1{margin:.3em 0}main{max-width:780px;margin:auto;padding:20px}section{background:white;border:1px solid #cfe4e2;border-radius:16px;padding:22px;margin:0 0 16px}iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#e8f5f3}label{display:block;font-weight:650;margin:12px 0 4px}input,select,textarea,button{font:inherit;padding:8px;border-radius:8px}input,select,textarea{border:1px solid #839fa2;max-width:100%;box-sizing:border-box}textarea{width:100%;min-height:85px}button{background:#087477;color:white;border:0;cursor:pointer;margin:4px 5px 4px 0;padding:9px 14px}button.secondary{background:#e4f3f2;color:#18494f}a{color:#076b70}small{display:block;color:#405965}.hint{background:#fff4ce;padding:12px;border-radius:9px}.item{margin:8px 0 16px}.ok{color:#126c43}.wrong{color:#a23424}.controls{margin-top:15px}footer{font-size:.85rem;color:#415d61}
+</style>
+<header><strong>Navigate Beginner · A1 · Vox Pops 4</strong><h1>My life</h1></header>
+<main>
+<section><h2>1. Before you watch</h2><p>Make a mixed list of five activities: three you do every day and two you don’t. Ask a partner to guess which three are daily habits.</p><label for="warmup">Your list</label><textarea id="warmup"></textarea></section>
+<section><h2>2. Watch and listen</h2><iframe src="https://www.youtube.com/embed/vgxzztWsMJU" title="Navigate A1 Unit 4 My life" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><p><a href="https://www.youtube.com/watch?v=vgxzztWsMJU" target="_blank" rel="noopener">Watch on YouTube</a></p>
+<div id="tasks"></div><div class="controls"><button id="check">Check answers</button><button class="secondary" id="show">Show answers</button><button class="secondary" id="retry">Try again</button></div><p id="score" role="status"></p></section>
+<section><h2>3. Talk about your life</h2><p>Read the activities in 1b again. Which ones are true for you? Change the details if you need to. Compare with a partner.</p><label for="discussion">Your notes</label><textarea id="discussion"></textarea></section>
+<section><h2>Save your results</h2><label for="student">Your name</label><input id="student" required autocomplete="name"><p>Download your answers and send the file to your teacher.</p><button id="save">Save results</button><p id="status" role="status"></p></section>
+<footer>Adapted from Navigate A1 Beginner, Unit 4. Listening key checked against the Teacher’s Guide, p. 221.</footer></main>
+<script>
+const byId = id => document.getElementById(id);
+const speakers = ['Francis', 'Alison', 'Josie', 'Louise'];
+const times = ['6:00 a.m.', '7:30 a.m.', '8:00 a.m.', '9:00 a.m.'];
+const exercises = [
+  ['1a. Morning routines', 'Choose the time each person gets up.', speakers.map((name,index) => [name, [times[2],times[0],times[3],times[1]][index], times])],
+  ['1b. A working day', 'Watch again. Match each detail to a speaker.', [
+    ['Makes dinner at five in the afternoon.', 'Josie'],
+    ['Travels to work by bus.', 'Alison'],
+    ['Reads after breakfast.', 'Louise'],
+    ['Eats lunch at about noon.', 'Josie'],
+    ['Spends four or five hours working in the library.', 'Francis'],
+    ['Usually arrives home around half past five.', 'Alison'],
+    ['Goes to college classes after lunch.', 'Francis']
+  ].map(([prompt,key]) => [prompt,key,speakers])],
+  ['2. At the weekend', 'Listen and type one word in each gap.', [
+    ['Francis spends time with friends and plays ___.', 'football'],
+    ['Francis sometimes goes to the ___.', 'cinema'],
+    ['Rebecca ___ in an orchestra.', 'plays'],
+    ['Rebecca sometimes ___ to the theatre.', 'goes'],
+    ['Josie swims with her ___.', 'friends'],
+    ['Josie also ___ films.', 'watches'],
+    ['Louise goes to ___.', 'London']
+  ]]
+];
+const fields = [];
+const storageKey = 'navigate-a1-vox4-v1';
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(storageKey) || '{}') || {}; } catch {}
+let revealed = Boolean(saved.revealed);
+for (const [title,instructions,items] of exercises) {
+  const heading = document.createElement('h3');
+  heading.textContent = title;
+  const instruction = document.createElement('p');
+  instruction.className = 'hint';
+  instruction.textContent = instructions;
+  byId('tasks').append(heading,instruction);
+  items.forEach(([prompt,key,options],index) => {
+    const row = document.createElement('div');
+    row.className = 'item';
+    const input = document.createElement(options ? 'select' : 'input');
+    input.id = 'answer-' + fields.length;
+    if (options) {
+      input.add(new Option('Choose…',''));
+      for (const option of options) input.add(new Option(option,option));
+    } else input.autocomplete = 'off';
+    const label = document.createElement('label');
+    label.htmlFor = input.id;
+    label.textContent = (index + 1) + '. ' + prompt;
+    const feedback = document.createElement('small');
+    feedback.id = input.id + '-feedback';
+    input.setAttribute('aria-describedby',feedback.id);
+    row.append(label,input,feedback);
+    byId('tasks').append(row);
+    fields.push({title,prompt,key,input,feedback});
+  });
+}
+const inputs = [...fields.map(field => field.input), ...['warmup','discussion','student'].map(byId)];
+for (const input of inputs) {
+  input.value = saved.values?.[input.id] || '';
+  input.addEventListener('input',persist);
+}
+function persist() {
+  try { localStorage.setItem(storageKey,JSON.stringify({revealed,values:Object.fromEntries(inputs.map(input => [input.id,input.value]))})); } catch {}
+}
+function matches(field) {
+  return field.input.value.trim().toLowerCase() === field.key.toLowerCase();
+}
+function score() {
+  return fields.filter(matches).length + ' / ' + fields.length;
+}
+function check(show) {
+  if (show) revealed = true;
+  for (const field of fields) {
+    const correct = matches(field);
+    field.feedback.className = correct ? 'ok' : 'wrong';
+    field.feedback.textContent = correct ? '✓ Correct' : show ? 'Answer: ' + field.key : field.input.value.trim() ? 'Try again' : 'Enter an answer';
+  }
+  byId('score').textContent = score() + ' correct' + (revealed ? ' · Answer key viewed' : '');
+  persist();
+}
+byId('check').onclick = () => check(false);
+byId('show').onclick = () => check(true);
+byId('retry').onclick = () => {
+  for (const {input,feedback} of fields) { input.value = ''; feedback.textContent = ''; }
+  byId('score').textContent = '';
+  persist();
+};
+byId('save').onclick = () => {
+  const name = byId('student').value.trim();
+  if (!name) { byId('student').focus(); byId('status').textContent = 'Enter your name first.'; return; }
+  const lines = ['Navigate Beginner — Vox Pops 4: My life', 'Name: '+name, 'Date: '+new Date().toLocaleDateString(), 'Score: '+score(), 'Answer key viewed: '+(revealed?'Yes':'No'), '', 'Before watching: '+byId('warmup').value.trim(), ''];
+  let title = '';
+  for (const field of fields) {
+    if (field.title !== title) { title = field.title; lines.push('',title); }
+    const answer = field.input.value.trim();
+    lines.push(field.prompt+' — '+(answer || 'Unanswered')+(answer ? (matches(field) ? ' (correct)' : ' (incorrect)') : ''));
+  }
+  lines.push('', 'Speaking notes: '+byId('discussion').value.trim());
+  const url = URL.createObjectURL(new Blob(['\uFEFF'+lines.join('\n')],{type:'text/plain;charset=utf-8'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'Vox_Pops_4_'+name.replace(/[^\p{L}\p{N}]+/gu,'_').slice(0,60)+'_results.txt';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url),1000);
+  byId('status').textContent = 'Send the downloaded file to your teacher.';
+};
+</script>
+</html>
