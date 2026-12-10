@@ -186,14 +186,27 @@ sections.forEach(([code, name, groups]) => {
   link.href = '#' + section.id;
   document.querySelector('nav').append(link);
   section.append(element('h2',code + ' · ' + name));
+  const video = {A:['cFHAjluEip4',0,'Track 1'],D:['4X3VDfZw2P8',17,'Sports centre recording']}[code];
+  if (video) {
+    const [id, start, title] = video;
+    const player = element('iframe');
+    player.src = 'https://www.youtube.com/embed/' + id + (start ? '?start=' + start : '');
+    player.title = title + ' — YouTube video player';
+    player.loading = 'lazy';
+    player.referrerPolicy = 'strict-origin-when-cross-origin';
+    player.allow = 'encrypted-media; picture-in-picture; fullscreen';
+    player.allowFullscreen = true;
+    player.style.cssText = 'display:block;width:min(100%,640px);aspect-ratio:16/9;min-height:200px;border:0;border-radius:.6rem;background:#000';
+    section.append(player);
+  }
 const audioUrl = {"A":"https://www.youtube.com/watch?v=cFHAjluEip4","D":"https://www.youtube.com/watch?v=4X3VDfZw2P8&t=17s"}[code];
 if (audioUrl) {
   const audio = element('p', '', 'example');
-  const play = element('a', code === 'A' ? 'Play Track 1 on YouTube' : 'Play the sports centre recording');
+  const play = element('a', code === 'A' ? 'Open Track 1 on YouTube' : 'Open the sports centre recording on YouTube');
   play.href = audioUrl;
   play.target = '_blank';
   play.rel = 'noopener noreferrer';
-  audio.append(play, ' (opens in a new tab). Return here to answer the questions.');
+  audio.append(play, ' (opens in a new tab).');
   section.append(audio);
 } else if (code === 'D') {
   section.append(element('p','Play the audio file your teacher sends separately while you answer.','example'));
