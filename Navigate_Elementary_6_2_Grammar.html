@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navigate Elementary 6.2 • Past Simple</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff8f7;color:#18333b;font:17px/1.65 system-ui,sans-serif}header{background:#154b53;color:white;padding:30px max(20px,6vw)}header h1{margin:4px 0;line-height:1.2}header p{margin:0}main{max-width:820px;margin:auto;padding:20px 14px}section{background:white;border:1px solid #d0e5e3;border-radius:17px;padding:clamp(16px,4vw,26px);margin-bottom:16px}h2{margin:0 0 8px;line-height:1.3}.rule{background:#e2f5f2}.bank{background:#fff3c6;padding:10px 14px;border-radius:9px;font-weight:600}.item{padding:11px 0;border-bottom:1px solid #e1eeed}label{display:block;margin-bottom:5px;font-weight:600}input,select,button{font:inherit;padding:8px 12px;border-radius:8px}input,select{border:1px solid #83a6a6;max-width:100%;width:230px;background:white;color:inherit}button{border:0;background:#087578;color:white;cursor:pointer;margin:4px 5px 4px 0}button.secondary{background:#e4f3f1;color:#174f54}:focus-visible{outline:3px solid #dfac37;outline-offset:2px}.feedback{display:block;font-size:.88rem;font-weight:650}.ok{color:#187640}.wrong{color:#9d301f}.model{color:#345c66}.actions{margin-top:14px}footer{font-size:.86rem;color:#44646b}a{color:#076a70}
+body{background:#edf5f7;color:#153438}header{position:relative;overflow:hidden;background:radial-gradient(circle at 85% 20%,#24675c,#103b39 55%,#0a2c32);padding:38px max(20px,6vw);border-bottom:5px solid #e6b962}header h1{font:700 clamp(2.4rem,7vw,4rem)/1.1 Georgia,serif}header p{position:relative;z-index:1}header .greeting{color:#ffdc95;font-weight:750;letter-spacing:.08em}header .snow{position:absolute;right:6vw;top:25%;font-size:clamp(24px,8vw,90px);letter-spacing:.2em;color:#e1faf5;opacity:.22;pointer-events:none}section{box-shadow:0 3px 16px #173d4420}.rule{border-left:5px solid #23766a;background:#e2f5ef}.bank{background:#fff2d4}button{background:#205e52}button.secondary{background:#e5f2ee;color:#174b43}#save{background:#a23145}#counts{font-weight:700;color:#164f46;background:#e5f2ee;padding:8px 12px;border-radius:9px}
+</style></head><body>
+<header><p class="greeting">Happy New Year!</p><p>Navigate Elementary · A2 · Unit 6.2 Stories</p><h1>Past Simple</h1><p>Regular verbs in affirmative sentences</p><span class="snow" aria-hidden="true">❄ ✦ ❄</span></header>
+<main><section class="rule"><h2>Grammar focus</h2><p>Use the past simple for a finished action in the past. <strong>Yesterday, we visited a museum.</strong> The verb form is the same for <em>I, you, he, she, it, we, they</em>.</p><ul><li>Most verbs: add <strong>-ed</strong> (work → worked).</li><li>Verbs ending in <strong>-e</strong>: add <strong>-d</strong> (live → lived).</li><li>Consonant + <strong>y</strong>: change <strong>y</strong> to <strong>i</strong> and add <strong>-ed</strong> (study → studied).</li><li>Some short verbs double the final consonant (stop → stopped).</li></ul></section>
+<div id="tasks"></div>
+<section><h2>Your results</h2><label for="student">Your name</label><input id="student" autocomplete="name" required><p>Download your answers and score as a text file, then send it to your teacher.</p><button id="count" class="secondary" type="button">Show answer count</button><button id="save" type="button">Save results</button><p id="counts" role="status" hidden></p><p id="status" role="status"></p></section>
+<footer>Original practice for the grammar topic in Navigate Elementary A2 Workbook, Unit 6.2. <a href="https://studifor.com/books/navigate-elementary-a2-workbook/6-2-stories/">Unit reference</a></footer></main>
+<script>
+const byId = id => document.getElementById(id);
+const tasks = [
+  {title:'1. How do you spell it?', instructions:'Write the past simple form of each verb.', items:[
+    ['visit','visited'],['live','lived'],['study','studied'],['open','opened'],['carry','carried'],['stop','stopped']
+  ]},
+  {title:'2. A day at the market', instructions:'Read the story in order. Complete each gap with the past simple of the verb in brackets.', items:[
+    ['Last Saturday, Maya ___ (want) to buy a birthday present.','wanted'],
+    ['She ___ (visit) an outdoor market with her brother.','visited'],
+    ['They ___ (wait) for the first stall to open.','waited'],
+    ['When the owner ___ (open) the stall, Maya looked inside.','opened'],
+    ['She ___ (need) a gift for someone who loved drawing.','needed'],
+    ['Her brother ___ (study) the colours on a box of pencils.','studied'],
+    ['The owner said she ___ (work) at the market every Saturday the previous summer.','worked'],
+    ['A second customer ___ (arrive) just then.','arrived'],
+    ['Maya ___ (notice) a small notebook on the shelf.','noticed'],
+    ['She ___ (use) her phone to check the price of a similar one.','used'],
+    ['In the end, she ___ (decide) to buy the notebook.','decided'],
+    ['On the bus home, they ___ (talk) about the birthday party.','talked'],
+    ['Her friend ___ (like) the present.','liked']
+  ]},
+  {title:'3. Choose the verb', instructions:'Choose a verb from the box and type it in the past simple. Use each verb once.', bank:'believe · carry · listen · live · retire · start · visit', items:[
+    ['When I was a child, I ___ in a village near Samarkand.','lived'],
+    ['At first, we ___ his story because it sounded true.','believed'],
+    ['On the way home, we ___ to a podcast.','listened'],
+    ['The film ___ at seven and finished at nine.','started'],
+    ['My brother ___ all three bags up the stairs.','carried'],
+    ['After forty years of teaching, our neighbour ___ last summer.','retired'],
+    ['We ___ our aunt in Bukhara last weekend.','visited']
+  ]}
+];
+let saved = {};
+const storageKey = 'navigate-elementary-6-2-grammar-v1';
+try { saved = JSON.parse(localStorage.getItem(storageKey) || '{}') || {}; } catch {}
+const fields = [];
+const revealed = new Set(Array.isArray(saved.revealed) ? saved.revealed : []);
+function element(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+function persist() {
+  const values = Object.fromEntries(fields.map(field => [field.input.id,field.input.value]));
+  values.student = byId('student').value;
+  try { localStorage.setItem(storageKey,JSON.stringify({values,revealed:[...revealed]})); } catch {}
+  if (!byId('counts').hidden) showCounts();
+}
+function correct(field) { return field.input.value.trim().toLowerCase() === field.key; }
+function makeButton(text, handler, secondary) {
+  const button = element('button',text,secondary ? 'secondary' : '');
+  button.type = 'button';
+  button.addEventListener('click',handler);
+  return button;
+}
+for (const [index, task] of tasks.entries()) {
+  const section = element('section');
+  section.append(element('h2',task.title),element('p',task.instructions));
+  if (task.bank) section.append(element('p',task.bank,'bank'));
+  const group = task.items.map(([prompt,key],i) => {
+    const row = element('div','','item');
+    const input = element('input');
+    input.id = 'answer-' + index + '-' + i;
+    input.autocomplete = 'off';
+    input.value = saved.values?.[input.id] || '';
+    const label = element('label',(i+1) + '. ' + prompt);
+    label.htmlFor = input.id;
+    const feedback = element('span','','feedback');
+    feedback.id = input.id + '-feedback';
+    input.setAttribute('aria-describedby',feedback.id);
+    row.append(label,input,feedback);
+    section.append(row);
+    const field = {title:task.title,prompt,key,input,feedback};
+    fields.push(field);
+    return field;
+  });
+  const result = element('p');
+  result.setAttribute('role','status');
+  for (const {input,feedback} of group) input.addEventListener('input',() => {
+    feedback.textContent = '';
+    result.textContent = '';
+    persist();
+  });
+  const actions = element('div','','actions');
+  actions.append(
+    makeButton('Check answers',() => {
+      for (const field of group) {
+        const ok = correct(field);
+        field.feedback.className = 'feedback ' + (ok ? 'ok' : 'wrong');
+        field.feedback.textContent = ok ? '✓ Correct' : field.input.value.trim() ? 'Try again' : 'Write an answer';
+      }
+      result.textContent = group.filter(correct).length + ' / ' + group.length + ' correct';
+    }),
+    makeButton('Show answers',() => {
+      revealed.add(task.title);
+      for (const field of group) {
+        field.feedback.className = 'feedback model';
+        field.feedback.textContent = 'Answer: ' + field.key;
+      }
+      result.textContent = 'Answer key viewed.';
+      persist();
+    },true),
+    makeButton('Try again',() => {
+      for (const field of group) { field.input.value = ''; field.feedback.textContent = ''; }
+      result.textContent = '';
+      persist();
+    },true)
+  );
+  section.append(actions,result);
+  byId('tasks').append(section);
+}
+const student = byId('student');
+student.value = saved.values?.student || '';
+student.addEventListener('input',persist);
+function resultCounts() {
+  const answered = fields.filter(field => field.input.value.trim()).length;
+  return {answered, right: fields.filter(correct).length, total: fields.length};
+}
+function showCounts() {
+  const {answered,right,total} = resultCounts();
+  const summary = byId('counts');
+  summary.hidden = false;
+  summary.textContent = `Answered: ${answered} / ${total} · Correct: ${right} / ${total}`;
+}
+byId('count').addEventListener('click',showCounts);
+byId('save').addEventListener('click',() => {
+  const name = student.value.trim();
+  if (!name) { student.focus(); byId('status').textContent='Enter your name first.'; return; }
+  const {answered,right,total} = resultCounts();
+  showCounts();
+  const lines = ['Navigate Elementary — Unit 6.2 Grammar','Student: '+name,'Date: '+new Date().toLocaleDateString(),`Answered: ${answered} / ${total}`,`Correct: ${right} / ${total}`,`Unanswered: ${total-answered}`,'Answer keys viewed: '+([...revealed].join(', ') || 'None')];
+  let title = '';
+  for (const field of fields) {
+    if (field.title !== title) { title = field.title; lines.push('',title); }
+    const response = field.input.value.trim();
+    lines.push(field.prompt+' → '+(response || 'Unanswered')+(response ? (correct(field) ? ' (correct)' : ' (incorrect)') : ''));
+  }
+  const url = URL.createObjectURL(new Blob(['\uFEFF'+lines.join('\n')],{type:'text/plain;charset=utf-8'}));
+  const link = element('a');
+  link.href = url;
+  link.download = 'Navigate_6_2_'+name.replace(/[^\p{L}\p{N}]+/gu,'_').slice(0,60)+'_results.txt';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url),1000);
+  byId('status').textContent = 'Send the downloaded file to your teacher.';
+});
+</script></body></html>
