@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Navigate A2 · Unit 5</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf8f6;color:#183834;font:18px/1.5 system-ui,sans-serif}main{max-width:740px;margin:auto;padding:30px 20px}h1{margin:0;font-size:clamp(28px,7vw,46px)}p{margin:4px 0 16px}button,select{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible{outline:3px solid #126758;outline-offset:4px}.picker{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}select,.controls button{border:1px solid #9acbc1;background:white;border-radius:10px;padding:7px 10px}.card{display:grid;place-content:center;gap:12px;width:100%;min-height:275px;padding:24px;background:white;border:1px solid #b6dcd6;border-radius:22px;box-shadow:0 10px 28px #153e3515;text-align:center}.card strong{font-size:clamp(22px,5vw,36px)}.card span{color:#345f59}.controls{display:flex;justify-content:center;align-items:center;gap:14px;margin:22px 0}.controls button:disabled{opacity:.45;cursor:default}footer{text-align:center;font-size:15px}
+
+:root{color-scheme:light}
+body{background:linear-gradient(#d2eeed,#f1fbf9 64%,#e3f4f0);color:#163c40}
+main{padding-top:22px}
+.winter-scene{position:relative;isolation:isolate;height:clamp(146px,28vw,225px);overflow:hidden;border-radius:24px;margin-bottom:22px;background:linear-gradient(175deg,#122943 8%,#175365 62%,#81c3c6);box-shadow:0 12px 32px #244c5033}
+.moon{position:absolute;top:13%;right:16%;width:clamp(43px,9vw,69px);aspect-ratio:1;border-radius:50%;background:#fff4d3;box-shadow:0 0 36px #ffebaa90}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff8dc;box-shadow:0 0 8px #fff}
+.snow{position:absolute;inset:0;background-image:radial-gradient(circle,#fff9 1px,transparent 1.9px),radial-gradient(circle,#fff6 1px,transparent 1.7px);background-size:37px 43px,53px 59px;background-position:7px 3px,24px 19px;opacity:.6}
+.city{position:absolute;inset:auto 0 0;height:48%;display:flex;align-items:end;justify-content:space-around;padding:0 1.5%;border-bottom:8px solid #dcefeb}
+.house{position:relative;flex:1;height:var(--height);margin:0 1.1%;background:#173c50;border-radius:4px 4px 0 0;border-top:4px solid #e4f5ef}
+.house:nth-child(2n){background:#245669}
+.house:nth-child(3n):before{content:"";position:absolute;bottom:100%;left:0;width:100%;height:17px;background:#e4f5ef;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.house:after{content:"";position:absolute;inset:8px 19% 18px;background:repeating-linear-gradient(to bottom,transparent 0 5px,#14384b 5px 11px),repeating-linear-gradient(to right,#ffd892 0 5px,transparent 5px 12px);opacity:.87}
+.flight{position:absolute;z-index:1;top:19%;left:0;width:clamp(118px,25%,185px);height:56px;offset-path: none;animation:fly 12s linear infinite;filter:drop-shadow(0 5px 8px #15223680)}
+.santa-sleigh{position:absolute;left:2%;bottom:0;width:47%;height:100%}
+.santa{position:absolute;bottom:22%;left:22%;font-size:clamp(23px,5vw,36px);line-height:1}
+.sleigh{position:absolute;bottom:0;left:0;font-size:clamp(30px,6vw,47px);line-height:1}
+.reindeer{position:absolute;left:52%;bottom:18%;white-space:nowrap;display:flex;gap:0;font-size:clamp(23px,4.5vw,34px);line-height:1}
+.reindeer span{display:inline-block;transform:scaleX(-1)}
+.reins{position:absolute;width:37%;left:29%;bottom:26%;border-top:1px solid #f4dbad;transform:rotate(-9deg)}
+@keyframes fly{0%{left:-28%;transform:translateY(5px) rotate(-4deg)}45%{transform:translateY(-8px) rotate(-4deg)}75%{transform:translateY(0) rotate(2deg)}100%{left:105%;transform:translateY(-4px) rotate(-3deg)}}
+@media(prefers-reduced-motion:reduce){.flight{animation:none;left:32%}}
+.card{background:#fffefa;border-color:#83beb6}
+.controls button,select{border-color:#77b5ac}
+</style></head><body><main><div class="winter-scene" role="img" aria-label="Санта летит в санях над заснеженным городом">
+<div class="moon"></div><i class="star" style="left:10%;top:20%"></i><i class="star" style="left:42%;top:13%"></i><i class="star" style="left:57%;top:29%"></i><i class="star" style="left:79%;top:12%"></i><i class="star" style="left:27%;top:34%"></i><i class="star" style="left:91%;top:33%"></i><i class="star" style="left:65%;top:16%"></i>
+<div class="snow"></div><div class="city"><i class="house" style="--height:41%"></i><i class="house" style="--height:58%"></i><i class="house" style="--height:47%"></i><i class="house" style="--height:72%"></i><i class="house" style="--height:53%"></i><i class="house" style="--height:33%"></i><i class="house" style="--height:60%"></i><i class="house" style="--height:83%"></i><i class="house" style="--height:55%"></i><i class="house" style="--height:66%"></i><i class="house" style="--height:38%"></i><i class="house" style="--height:49%"></i><i class="house" style="--height:39%"></i></div>
+<div class="flight" aria-hidden="true"><div class="reins"></div><div class="santa-sleigh"><span class="santa">🎅</span><span class="sleigh">🛷</span></div><div class="reindeer"><span>🦌</span><span>🦌</span></div></div></div><h1>Navigate A2 · Unit 5</h1><p>Английский → русский</p>
+<div class="picker"><label for="topic">Тема</label><select id="topic"><option value="">Все темы</option><option>Магазины и покупки</option><option>Одежда и аксессуары</option><option>Описание и наречия</option><option>Действия</option><option>Другие слова</option></select></div>
+<button class="card" id="card" type="button"><span id="category"></span><strong id="face"></strong><span id="hint"></span></button>
+<nav class="controls" aria-label="Навигация по карточкам"><button id="previous" type="button">Назад</button><span id="count" aria-live="polite"></span><button id="next" type="button">Далее</button></nav>
+<footer>Navigate A2 Wordlist · Unit 5, стр. 1–2</footer><noscript>Включите JavaScript, чтобы переворачивать карточки.</noscript>
+<script>
+const cards = [{"term":"baker’s","ru":"булочная, пекарня","group":"Магазины и покупки"},{"term":"boring","ru":"скучный","group":"Описание и наречия"},{"term":"butcher’s","ru":"мясная лавка","group":"Магазины и покупки"},{"term":"button","ru":"кнопка","group":"Другие слова"},{"term":"careful","ru":"осторожный, внимательный","group":"Описание и наречия"},{"term":"carefully","ru":"осторожно, внимательно","group":"Описание и наречия"},{"term":"cash","ru":"наличные","group":"Магазины и покупки"},{"term":"changing room","ru":"примерочная","group":"Магазины и покупки"},{"term":"clear","ru":"прозрачный (о воде); ясный","group":"Описание и наречия"},{"term":"clearly","ru":"чётко, ясно","group":"Описание и наречия"},{"term":"coat","ru":"пальто","group":"Одежда и аксессуары"},{"term":"correct","ru":"правильный, верный","group":"Описание и наречия"},{"term":"correctly","ru":"правильно, верно","group":"Описание и наречия"},{"term":"dangerously","ru":"опасно","group":"Описание и наречия"},{"term":"designer shoes","ru":"дизайнерская обувь","group":"Одежда и аксессуары"},{"term":"disappointed","ru":"разочарованный","group":"Описание и наречия"},{"term":"dress","ru":"платье","group":"Одежда и аксессуары"},{"term":"gloves","ru":"перчатки","group":"Одежда и аксессуары"},{"term":"good","ru":"хороший; good at — хорошо уметь что-либо делать","group":"Описание и наречия"},{"term":"great","ru":"отличный, замечательный","group":"Описание и наречия"},{"term":"hat","ru":"шляпа, шапка","group":"Одежда и аксессуары"},{"term":"heavy","ru":"тяжёлый","group":"Описание и наречия"},{"term":"hoodie","ru":"толстовка с капюшоном, худи","group":"Одежда и аксессуары"},{"term":"information","ru":"информация, сведения","group":"Другие слова"},{"term":"jacket","ru":"куртка, пиджак","group":"Одежда и аксессуары"},{"term":"jeans","ru":"джинсы","group":"Одежда и аксессуары"},{"term":"jewellery","ru":"ювелирные украшения","group":"Одежда и аксессуары"},{"term":"meat","ru":"мясо","group":"Другие слова"},{"term":"newsagent’s","ru":"газетный киоск","group":"Магазины и покупки"},{"term":"online","ru":"онлайн, в интернете","group":"Магазины и покупки"},{"term":"poor","ru":"плохой; poor value — невыгодная покупка","group":"Описание и наречия"},{"term":"postcard","ru":"открытка","group":"Другие слова"},{"term":"quiet","ru":"тихий, немногословный","group":"Описание и наречия"},{"term":"quietly","ru":"тихо","group":"Описание и наречия"},{"term":"rainwater","ru":"дождевая вода","group":"Другие слова"},{"term":"reading glasses","ru":"очки для чтения","group":"Одежда и аксессуары"},{"term":"receipt","ru":"кассовый чек","group":"Магазины и покупки"},{"term":"recommend","ru":"рекомендовать, советовать","group":"Действия"},{"term":"relax","ru":"отдыхать, расслабляться","group":"Действия"},{"term":"return","ru":"возвращать (товар)","group":"Действия"},{"term":"sales","ru":"распродажи","group":"Магазины и покупки"},{"term":"serious","ru":"серьёзный","group":"Описание и наречия"},{"term":"shopping centre","ru":"торговый центр","group":"Магазины и покупки"},{"term":"shorts","ru":"шорты","group":"Одежда и аксессуары"},{"term":"simple","ru":"простой","group":"Описание и наречия"},{"term":"skirt","ru":"юбка","group":"Одежда и аксессуары"},{"term":"slow","ru":"медленный","group":"Описание и наречия"},{"term":"slowly","ru":"медленно","group":"Описание и наречия"},{"term":"socks","ru":"носки","group":"Одежда и аксессуары"},{"term":"spend","ru":"тратить (деньги)","group":"Действия"},{"term":"strong","ru":"сильный","group":"Описание и наречия"},{"term":"suit","ru":"костюм","group":"Одежда и аксессуары"},{"term":"tie","ru":"галстук","group":"Одежда и аксессуары"},{"term":"trainers","ru":"кроссовки","group":"Одежда и аксессуары"},{"term":"trousers","ru":"брюки","group":"Одежда и аксессуары"},{"term":"T-shirt","ru":"футболка","group":"Одежда и аксессуары"},{"term":"umbrella","ru":"зонт","group":"Одежда и аксессуары"},{"term":"value","ru":"ценность; great value — отличное соотношение цены и качества","group":"Магазины и покупки"},{"term":"vending machine","ru":"торговый автомат","group":"Магазины и покупки"},{"term":"virtual","ru":"виртуальный","group":"Описание и наречия"},{"term":"wedding","ru":"свадьба","group":"Другие слова"},{"term":"well","ru":"хорошо","group":"Описание и наречия"},{"term":"worth","ru":"стоить чего-либо; worth the money — стоит своих денег","group":"Магазины и покупки"}];
+const topic = document.querySelector("#topic");
+const card = document.querySelector("#card");
+const face = document.querySelector("#face");
+const category = document.querySelector("#category");
+const hint = document.querySelector("#hint");
+const previous = document.querySelector("#previous");
+const next = document.querySelector("#next");
+const count = document.querySelector("#count");
+let visible = cards;
+let index = 0;
+let flipped = false;
+function render() {
+  const current = visible[index];
+  category.textContent = current.group;
+  face.lang = flipped ? "ru" : "en";
+  face.textContent = flipped ? current.ru : current.term;
+  hint.textContent = flipped ? "Показать английское слово" : "Показать перевод";
+  count.textContent = (index + 1) + " / " + visible.length;
+  previous.disabled = index === 0;
+  next.disabled = index === visible.length - 1;
+}
+function move(step) {
+  const target = index + step;
+  if (target < 0 || target >= visible.length) return;
+  index = target;
+  flipped = false;
+  render();
+}
+topic.addEventListener("change", () => {
+  visible = topic.value ? cards.filter(item => item.group === topic.value) : cards;
+  index = 0;
+  flipped = false;
+  render();
+});
+card.addEventListener("click", () => { flipped = !flipped; render(); });
+previous.addEventListener("click", () => move(-1));
+next.addEventListener("click", () => move(1));
+document.addEventListener("keydown", event => {
+  if (event.target === topic) return;
+  if (event.key === "ArrowLeft") move(-1);
+  if (event.key === "ArrowRight") move(1);
+});
+render();
+</script></main></body></html>
+
+
