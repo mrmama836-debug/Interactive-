@@ -58,7 +58,6 @@ const fields = [];
 const storageKey = 'navigate-a2-5-5-camden-v1';
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem(storageKey) || '{}') || {}; } catch {}
-const revealed = new Set(Array.isArray(saved.revealed) ? saved.revealed : []);
 function add(parent,tag,text,className) {
   const node = document.createElement(tag);
   if (text) node.textContent = text;
@@ -105,14 +104,6 @@ function practice(parent,title,instruction,items,sharedOptions) {
     }
     showCount();
   };
-  add(card,'button','Show answers','secondary').onclick=()=>{
-    revealed.add(title);
-    for (const f of group) {
-      f.feedback.className='';
-      f.feedback.textContent='Answer: '+[...f.input.options].find(option=>option.value.toLowerCase()===f.key).text;
-    }
-    persist();
-  };
 }
 const warmup=section(byId('warmup'),'1. Compare places to shop','Look at the photos. Think about the products, opening hours, prices, ways to pay, shoppers and quality. How is shopping in these places different?');
 const photos=add(warmup,'div','','photos');
@@ -151,7 +142,7 @@ student.addEventListener('input',persist);
 function persist() {
   const values=Object.fromEntries(fields.map(f=>[f.input.id,f.input.value]));
   values.student=student.value;
-  try { localStorage.setItem(storageKey,JSON.stringify({values,revealed:[...revealed]})); } catch {}
+  try { localStorage.setItem(storageKey,JSON.stringify({values})); } catch {}
   if (byId('score').textContent) showCount();
 }
 function showCount() {
@@ -165,7 +156,7 @@ byId('count').onclick=showCount;
 byId('save').onclick=()=>{
   const name=student.value.trim();
   if (!name) { student.focus(); byId('status').textContent='Enter your name first.'; return; }
-  const lines=['Navigate Elementary 5.5 · Camden Market','Student: '+name,'Date: '+new Date().toLocaleDateString(),showCount(),'Answer keys viewed: '+([...revealed].join(', ') || 'None'),'Written responses are for teacher review.'];
+  const lines=['Navigate Elementary 5.5 · Camden Market','Student: '+name,'Date: '+new Date().toLocaleDateString(),showCount(),'Written responses are for teacher review.'];
   let group;
   for (const f of fields) {
     if (group!==f.group) { group=f.group; lines.push('',group); }
