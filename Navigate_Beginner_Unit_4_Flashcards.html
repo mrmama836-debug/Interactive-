@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Navigate Beginner · Unit 4</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf8f6;color:#183834;font:18px/1.5 system-ui,sans-serif}main{max-width:740px;margin:auto;padding:30px 20px}h1{margin:0;font-size:clamp(28px,7vw,46px)}p{margin:4px 0 16px}button,select{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible{outline:3px solid #126758;outline-offset:4px}.picker{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}select,.controls button{border:1px solid #9acbc1;background:white;border-radius:10px;padding:7px 10px}.card{display:grid;place-content:center;gap:12px;width:100%;min-height:275px;padding:24px;background:white;border:1px solid #b6dcd6;border-radius:22px;box-shadow:0 10px 28px #153e3515;text-align:center}.card strong{font-size:clamp(22px,5vw,36px)}.card span{color:#345f59}.controls{display:flex;justify-content:center;align-items:center;gap:14px;margin:22px 0}.controls button:disabled{opacity:.45;cursor:default}footer{text-align:center;font-size:15px}
+
+:root{color-scheme:light}
+body{background:linear-gradient(#d2eeed,#f1fbf9 64%,#e3f4f0);color:#163c40}
+main{padding-top:22px}
+.winter-scene{position:relative;isolation:isolate;height:clamp(146px,28vw,225px);overflow:hidden;border-radius:24px;margin-bottom:22px;background:linear-gradient(175deg,#122943 8%,#175365 62%,#81c3c6);box-shadow:0 12px 32px #244c5033}
+.moon{position:absolute;top:13%;right:16%;width:clamp(43px,9vw,69px);aspect-ratio:1;border-radius:50%;background:#fff4d3;box-shadow:0 0 36px #ffebaa90}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff8dc;box-shadow:0 0 8px #fff}
+.snow{position:absolute;inset:0;background-image:radial-gradient(circle,#fff9 1px,transparent 1.9px),radial-gradient(circle,#fff6 1px,transparent 1.7px);background-size:37px 43px,53px 59px;background-position:7px 3px,24px 19px;opacity:.6}
+.city{position:absolute;inset:auto 0 0;height:48%;display:flex;align-items:end;justify-content:space-around;padding:0 1.5%;border-bottom:8px solid #dcefeb}
+.house{position:relative;flex:1;height:var(--height);margin:0 1.1%;background:#173c50;border-radius:4px 4px 0 0;border-top:4px solid #e4f5ef}
+.house:nth-child(2n){background:#245669}
+.house:nth-child(3n):before{content:"";position:absolute;bottom:100%;left:0;width:100%;height:17px;background:#e4f5ef;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.house:after{content:"";position:absolute;inset:8px 19% 18px;background:repeating-linear-gradient(to bottom,transparent 0 5px,#14384b 5px 11px),repeating-linear-gradient(to right,#ffd892 0 5px,transparent 5px 12px);opacity:.87}
+.flight{position:absolute;z-index:1;top:19%;left:0;width:clamp(118px,25%,185px);height:56px;offset-path: none;animation:fly 12s linear infinite;filter:drop-shadow(0 5px 8px #15223680)}
+.santa-sleigh{position:absolute;left:2%;bottom:0;width:47%;height:100%}
+.santa{position:absolute;bottom:22%;left:22%;font-size:clamp(23px,5vw,36px);line-height:1}
+.sleigh{position:absolute;bottom:0;left:0;font-size:clamp(30px,6vw,47px);line-height:1}
+.reindeer{position:absolute;left:52%;bottom:18%;white-space:nowrap;display:flex;gap:0;font-size:clamp(23px,4.5vw,34px);line-height:1}
+.reindeer span{display:inline-block;transform:scaleX(-1)}
+.reins{position:absolute;width:37%;left:29%;bottom:26%;border-top:1px solid #f4dbad;transform:rotate(-9deg)}
+@keyframes fly{0%{left:-28%;transform:translateY(5px) rotate(-4deg)}45%{transform:translateY(-8px) rotate(-4deg)}75%{transform:translateY(0) rotate(2deg)}100%{left:105%;transform:translateY(-4px) rotate(-3deg)}}
+@media(prefers-reduced-motion:reduce){.flight{animation:none;left:32%}}
+.card{background:#fffefa;border-color:#83beb6}
+.controls button,select{border-color:#77b5ac}
+.card #example{font-size:clamp(16px,3vw,20px);max-width:34em;margin-inline:auto;color:#315758}
+</style></head><body><main><div class="winter-scene" role="img" aria-label="Санта летит в санях над заснеженным городом">
+<div class="moon"></div><i class="star" style="left:10%;top:20%"></i><i class="star" style="left:42%;top:13%"></i><i class="star" style="left:57%;top:29%"></i><i class="star" style="left:79%;top:12%"></i><i class="star" style="left:27%;top:34%"></i><i class="star" style="left:91%;top:33%"></i><i class="star" style="left:65%;top:16%"></i>
+<div class="snow"></div><div class="city"><i class="house" style="--height:41%"></i><i class="house" style="--height:58%"></i><i class="house" style="--height:47%"></i><i class="house" style="--height:72%"></i><i class="house" style="--height:53%"></i><i class="house" style="--height:33%"></i><i class="house" style="--height:60%"></i><i class="house" style="--height:83%"></i><i class="house" style="--height:55%"></i><i class="house" style="--height:66%"></i><i class="house" style="--height:38%"></i><i class="house" style="--height:49%"></i><i class="house" style="--height:39%"></i></div>
+<div class="flight" aria-hidden="true"><div class="reins"></div><div class="santa-sleigh"><span class="santa">🎅</span><span class="sleigh">🛷</span></div><div class="reindeer"><span>🦌</span><span>🦌</span></div></div></div><h1>Navigate Beginner · Unit 4</h1><p>Английский → русский</p>
+<button class="card" id="card" type="button"><span id="category"></span><strong id="face"></strong><span id="example" lang="en" hidden></span><span id="hint"></span></button>
+<nav class="controls" aria-label="Навигация по карточкам"><button id="previous" type="button">Назад</button><span id="count" aria-live="polite"></span><button id="next" type="button">Далее</button></nav>
+<footer>Navigate A1 Wordlist · Unit 4, стр. 1–3</footer><noscript>Включите JavaScript, чтобы переворачивать карточки.</noscript>
+<script>
+const cards = [{"term":"a lot","ru":"много","example":"We watch a lot of films."},{"term":"actor","ru":"актёр","example":"Matt Damon is a film actor and writer."},{"term":"art","ru":"искусство","example":"Koko likes art."},{"term":"at the weekend","ru":"на выходных","example":"Does she work at the weekend?"},{"term":"baseball","ru":"бейсбол","example":"When he has time, Matt Damon watches baseball."},{"term":"basketball","ru":"баскетбол","example":"When he has time, he plays basketball."},{"term":"beach","ru":"пляж","example":"At the weekend, Valentina goes to the beach."},{"term":"bookshop","ru":"книжный магазин","example":"I work in a bookshop."},{"term":"bus","ru":"автобус","example":"Pedro goes to work by bus."},{"term":"call","ru":"звонить","example":"Call me when you get to the hotel."},{"term":"card games","ru":"карточные игры","example":"He also plays card games."},{"term":"cent","ru":"цент","example":"It’s two dollars fifty cents."},{"term":"charity","ru":"благотворительная организация","example":"She works for a charity."},{"term":"check emails","ru":"проверять электронную почту","example":"When do you check emails?"},{"term":"comics","ru":"комиксы","example":"He likes Spider-Man comics!"},{"term":"customer","ru":"клиент, покупатель","example":"I’m a waiter in a café and I serve customers."},{"term":"cycle","ru":"ездить на велосипеде","example":"Do you cycle to work?"},{"term":"Denmark","ru":"Дания","example":"In Denmark, 36% of people cycle to work, school or university."},{"term":"department store","ru":"универмаг","example":"My brother works in a big department store."},{"term":"different","ru":"разный, отличающийся","example":"We are twins, but we have very different lives."},{"term":"dollar","ru":"доллар","example":"It’s ten dollars."},{"term":"drive","ru":"водить машину, ехать на машине","example":"We drive to work."},{"term":"early","ru":"рано","example":"Does she get up early?"},{"term":"electronics shop","ru":"магазин электроники","example":"My best friend works in an electronics shop."},{"term":"euro","ru":"евро","example":"It’s six euros fifty cents."},{"term":"factory","ru":"завод, фабрика","example":"John works in a car factory."},{"term":"favourite","ru":"любимый","example":"My favourite day is Saturday."},{"term":"ferry","ru":"паром","example":"No one in our group goes to work by ferry."},{"term":"finish work","ru":"заканчивать работу","example":"I finish work at 6 p.m."},{"term":"get dressed","ru":"одеваться","example":"I have a shower, and then I get dressed."},{"term":"get home","ru":"возвращаться домой","example":"I get home at 5 a.m."},{"term":"get up","ru":"вставать","example":"What time do you get up?"},{"term":"go","ru":"идти, ехать","example":"I go to work by train."},{"term":"go abroad","ru":"ездить за границу","example":"I go abroad a lot."},{"term":"go out","ru":"куда-нибудь выходить (например, встретиться с друзьями)","example":"On Saturdays we go out with friends."},{"term":"go to bed","ru":"ложиться спать","example":"After dinner I go to bed."},{"term":"go to work","ru":"идти или ехать на работу","example":"A lot of people in Vietnam go to work by motorbike."},{"term":"guitar","ru":"гитара","example":"My sister plays the guitar."},{"term":"have","ru":"иметь","example":"I don’t have a car."},{"term":"have a bath","ru":"принимать ванну","example":"I have a bath in the evening."},{"term":"have a shower","ru":"принимать душ","example":"I get up at 5 a.m. and have a shower."},{"term":"have breakfast","ru":"завтракать","example":"Does she have breakfast with her family?"},{"term":"have dinner","ru":"ужинать","example":"I have dinner at 7.30 p.m."},{"term":"help","ru":"помогать","example":"Can I help you?"},{"term":"in my free time","ru":"в свободное время","example":"In my free time, I go to the cinema."},{"term":"journey","ru":"поездка, путь","example":"I really like my journey to work."},{"term":"Kenya","ru":"Кения","example":"She lives in Nairobi in Kenya."},{"term":"like","ru":"нравиться, любить","example":"Bryan and Anna like music."},{"term":"live","ru":"жить","example":"I don’t live in Sydney.","pos":"глагол"},{"term":"lives","ru":"жизни (множественное число от life)","example":"Their lives are very different.","pos":"существительное во множественном числе"},{"term":"motorbike","ru":"мотоцикл","example":"Hanoi has three million motorbikes."},{"term":"named","ru":"по имени","example":"She has a daughter named Akinyi."},{"term":"need","ru":"нуждаться; I need… — мне нужно…","example":"I need a notepad."},{"term":"newspaper","ru":"газета","example":"He works for a newspaper."},{"term":"over there","ru":"вон там","example":"They’re over there near the window."},{"term":"park","ru":"парк","example":"London Zoo is in The Regent’s Park."},{"term":"pence","ru":"пенсы","example":"It’s five pounds ninety-nine pence."},{"term":"pharmacy","ru":"аптека","example":"I need to go to the pharmacy."},{"term":"play","ru":"играть","example":"He also plays badminton."},{"term":"pound","ru":"фунт стерлингов","example":"It’s three pounds."},{"term":"public transport","ru":"общественный транспорт","example":"In Sydney, 17% of people go to work on public transport."},{"term":"read","ru":"читать","example":"I read books and watch TV."},{"term":"same","ru":"тот же, одинаковый","example":"They have the same father but different mothers."},{"term":"similar","ru":"похожий","example":"Auma and her brother have different lives, but their jobs are similar."},{"term":"sometimes","ru":"иногда","example":"Sometimes he goes to other countries for his work."},{"term":"South Africa","ru":"Южная Африка","example":"We live in Johannesburg in South Africa."},{"term":"South Korea","ru":"Южная Корея","example":"I live with my parents in South Korea."},{"term":"start work","ru":"начинать работу","example":"I start work at 8 a.m."},{"term":"study","ru":"учиться, изучать","example":"We study at Charles University."},{"term":"Switzerland","ru":"Швейцария","example":"A lot of people in Switzerland go to work by train."},{"term":"teach","ru":"преподавать, обучать","example":"They teach young people from poor families."},{"term":"tennis","ru":"теннис","example":"At the weekend, Valentina plays tennis."},{"term":"text message","ru":"текстовое сообщение","example":"I send a lot of text messages to my friends."},{"term":"ticket","ru":"билет","example":"You buy your ticket on the bus."},{"term":"together","ru":"вместе","example":"We have dinner together."},{"term":"train","ru":"поезд","example":"My father goes to work by train."},{"term":"Vietnam","ru":"Вьетнам","example":"My grandparents live in Vietnam."},{"term":"walk","ru":"ходить пешком","example":"He doesn’t walk to work."},{"term":"watch","ru":"смотреть","example":"I watch TV at the weekend."},{"term":"work","ru":"работать","example":"I don’t work on Sundays."},{"term":"writer","ru":"писатель","example":"Ben Stiller is a film actor and writer."},{"term":"Monday","ru":"понедельник","example":""},{"term":"Tuesday","ru":"вторник","example":""},{"term":"Wednesday","ru":"среда","example":""},{"term":"Thursday","ru":"четверг","example":""},{"term":"Friday","ru":"пятница","example":""},{"term":"Saturday","ru":"суббота","example":""},{"term":"Sunday","ru":"воскресенье","example":""}];
+const card = document.querySelector("#card");
+const face = document.querySelector("#face");
+const category = document.querySelector("#category");
+const example = document.querySelector("#example");
+const hint = document.querySelector("#hint");
+const previous = document.querySelector("#previous");
+const next = document.querySelector("#next");
+const count = document.querySelector("#count");
+let index = 0;
+let flipped = false;
+function render() {
+  const current = cards[index];
+  category.textContent = current.pos || '';
+  face.lang = flipped ? "ru" : "en";
+  face.textContent = flipped ? current.ru : current.term;
+  example.hidden = !flipped || !current.example;
+  example.textContent = flipped ? current.example : "";
+  hint.textContent = flipped ? "Показать английское слово" : "Показать перевод";
+  count.textContent = (index + 1) + " / " + cards.length;
+  previous.disabled = index === 0;
+  next.disabled = index === cards.length - 1;
+}
+function move(step) {
+  const target = index + step;
+  if (target < 0 || target >= cards.length) return;
+  index = target;
+  flipped = false;
+  render();
+}
+card.addEventListener("click", () => { flipped = !flipped; render(); });
+previous.addEventListener("click", () => move(-1));
+next.addEventListener("click", () => move(1));
+document.addEventListener("keydown", event => {
+  if (event.key === "ArrowLeft") move(-1);
+  if (event.key === "ArrowRight") move(1);
+});
+render();
+</script></main></body></html>
